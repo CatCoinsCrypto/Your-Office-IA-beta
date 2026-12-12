@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your office IA · Cartera en Vivo</title>
+  <style>
+    :root {
+      --bg: #070b13;
+      --surface: #0e1522;
+      --surface-2: #141e30;
+      --surface-3: #1b2840;
+      --border: rgba(148, 163, 184, 0.15);
+      --border-strong: rgba(56, 189, 248, 0.35);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --red: #f43f5e;
+      --red-soft: rgba(244, 63, 94, 0.14);
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.14);
+      --gold: #fbbf24;
+      --gold-soft: rgba(251, 191, 36, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: radial-gradient(circle at 15% 0%, #101d34 0%, var(--bg) 52%);
+      color: var(--text);
+      min-height: 100vh;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.45;
+    }
+
+    header {
+      background: rgba(7, 11, 19, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      position: relative;
+      z-index: 10;
+    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(16, 185, 129, 0.16));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(2, 6, 23, 0.55);
+      flex-shrink: 0;
+    }
+    .brand-titles { display: flex; flex-direction: column; }
+    h1 { font-size: 1.06rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+    .brand-tag { font-size: 0.69rem; color: var(--muted); }
+    .clock {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+    }
+    .start-pill {
+      font-size: 0.78rem;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(251, 191, 36, 0.32);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .header-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.45rem;
+    }
+    .actions, .capital-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.45rem;
+    }
+    .capital-label { font-size: 0.75rem; color: var(--muted); }
+    input, select {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.36rem 0.56rem;
+      font-size: 0.78rem;
+      font-family: inherit;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--blue); }
+    button {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.36rem 0.7rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+    button:hover { border-color: var(--blue); color: var(--blue); background: var(--surface-3); }
+    button.primary { background: var(--blue-soft); border-color: var(--border-strong); color: var(--blue); }
+    button.success { background: var(--green-soft); border-color: rgba(16, 185, 129, 0.35); color: var(--green); }
+    button.danger { background: var(--red-soft); border-color: rgba(244, 63, 94, 0.35); color: var(--red); }
+    .mode-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.4rem;
+    }
+    .mode-pill {
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .mode-pill.active-conservador {
+      background: var(--blue-soft);
+      border-color: var(--border-strong);
+      color: var(--blue);
+      font-weight: 700;
+    }
+    .mode-pill.active-medio {
+      background: var(--gold-soft);
+      border-color: rgba(251, 191, 36, 0.45);
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .mode-pill.active-agresivo {
+      background: var(--red-soft);
+      border-color: rgba(244, 63, 94, 0.45);
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    /* Marquesina de derecha a izquierda */
+    .marquee {
+      overflow: hidden;
+      white-space: nowrap;
+      background: rgba(14, 21, 34, 0.95);
+      border-bottom: 1px solid var(--border);
+      padding: 0.56rem 0;
+    }
+    .marquee-track {
+      display: inline-flex;
+      gap: 1.8rem;
+      animation: scrollLeft 44s linear infinite;
+    }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    @keyframes scrollLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.8rem;
+    }
+    .tag {
+      font-size: 0.64rem;
+      padding: 0.1rem 0.42rem;
+      border-radius: 4px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .tag.crypto { background: var(--blue-soft); color: var(--blue); }
+    .tag.stock { background: var(--green-soft); color: var(--green); }
+    .tag.spec { background: var(--purple-soft); color: var(--purple); }
+    .up { color: var(--green); }
+    .down { color: var(--red); }
+
+    main {
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 1.2rem;
+      display: grid;
+      gap: 1.15rem;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 0.85rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+    }
+    .label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .value { font-size: 1.32rem; font-weight: 700; margin-top: 0.22rem; }
+    .sub { font-size: 0.75rem; color: var(--muted); margin-top: 0.22rem; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+    }
+    .section-title { font-size: 0.96rem; font-weight: 700; }
+    .section-sub { font-size: 0.76rem; color: var(--muted); }
+
+    /* Grupos de especialización en parejas */
+    .groups-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 0.75rem;
+    }
+    .group-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.78rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+    }
+    .group-title { font-size: 0.85rem; font-weight: 700; color: var(--text); }
+    .group-members { font-size: 0.76rem; color: var(--blue); font-weight: 600; }
+    .group-desc { font-size: 0.72rem; color: var(--muted); }
+
+    /* Clasificación de los 10 mejores bots */
+    .rank-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 0.7rem;
+    }
+    .rank-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.72rem 0.82rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .rank-item.top-1 { border-color: rgba(251, 191, 36, 0.45); background: rgba(251, 191, 36, 0.05); }
+    .rank-item.top-2 { border-color: rgba(148, 163, 184, 0.45); }
+    .rank-item.top-3 { border-color: rgba(217, 119, 6, 0.4); }
+    .rank-pos {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--gold);
+      min-width: 26px;
+    }
+    .rank-name { font-size: 0.86rem; font-weight: 700; }
+    .rank-asset { font-size: 0.7rem; color: var(--muted); }
+    .rank-right { text-align: right; }
+    .rank-pnl { font-size: 0.84rem; font-weight: 700; }
+    .rank-pct { font-size: 0.7rem; color: var(--muted); }
+
+    /* Grid de bots */
+    .bots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 0.85rem;
+    }
+    .bot-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.55rem;
+    }
+    .bot-head { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; }
+    .bot-name { font-weight: 700; font-size: 0.92rem; }
+    .bot-badges { display: flex; align-items: center; gap: 0.32rem; flex-wrap: wrap; justify-content: flex-end; }
+    .bot-meta { font-size: 0.72rem; color: var(--muted); }
+    .bot-eq { font-size: 1.08rem; font-weight: 700; }
+    .bot-detail { font-size: 0.74rem; color: var(--muted); }
+    .bot-reason {
+      font-size: 0.72rem;
+      color: var(--blue);
+      background: rgba(56, 189, 248, 0.07);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      border-radius: 6px;
+      padding: 0.45rem 0.56rem;
+    }
+    .bot-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      padding-top: 0.45rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+    .cap-group { display: flex; align-items: center; gap: 0.35rem; }
+    .cap-group input { width: 84px; padding: 0.28rem 0.42rem; font-size: 0.75rem; }
+    .bot-actions button { padding: 0.28rem 0.52rem; font-size: 0.72rem; }
+
+    /* Estadísticas detalladas por bot */
+    .stats-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .bot-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+      margin-bottom: 0.85rem;
+    }
+    .bot-pill {
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .bot-pill.active {
+      background: var(--blue-soft);
+      border-color: var(--border-strong);
+      color: var(--blue);
+      font-weight: 700;
+    }
+    .stats-kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 0.85rem;
+    }
+    .mini-kpi {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.75rem;
+    }
+    .mini-kpi .k-lbl { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; }
+    .mini-kpi .k-val { font-size: 0.98rem; font-weight: 700; margin-top: 0.15rem; }
+    .thesis-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: 8px;
+      padding: 0.68rem 0.82rem;
+      font-size: 0.76rem;
+      color: var(--text);
+      margin-bottom: 0.9rem;
+    }
+
+    /* Guardar progreso */
+    .save-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.6rem;
+    }
+    .save-status-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.55rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 1.15rem;
+    }
+    @media (max-width: 980px) { .two-col { grid-template-columns: 1fr; } }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+    th, td { padding: 0.52rem 0.45rem; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-size: 0.69rem; text-transform: uppercase; letter-spacing: 0.04em; }
+
+    .log-list {
+      max-height: 310px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.77rem;
+    }
+    .log-row {
+      padding: 0.52rem 0.68rem;
+      background: var(--bg);
+      border-radius: 7px;
+      border-left: 3px solid var(--blue);
+    }
+    .log-row.win { border-left-color: var(--green); }
+    .log-row.loss { border-left-color: var(--red); }
+    .hint { font-size: 0.74rem; color: var(--muted); margin-top: 0.6rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="3" width="18" height="18" rx="5" stroke="#38bdf8" stroke-width="1.8" />
+          <path d="M7 15L10.5 11.5L13.5 14L17 9" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="17" cy="9" r="2" fill="#fbbf24" />
+        </svg>
+      </div>
+      <div class="brand-titles">
+        <h1>Your office IA</h1>
+        <span class="brand-tag">Especialistas por Parejas · Cripto, Acciones, Day Trading, Corto y Largo Plazo</span>
+      </div>
+      <span class="clock" id="realClock">--:--:--</span>
+      <span class="start-pill" id="startedSinceBadge">Inicio: cargando...</span>
+    </div>
+
+    <div class="header-controls">
+      <div class="actions">
+        <input id="finnhubKeyInput" type="password" placeholder="Clave Finnhub acciones (opcional)" />
+        <button class="primary" id="saveKeyBtn">Guardar clave</button>
+        <button class="success" id="saveProgressBtn">Guardar progreso</button>
+        <button id="pauseBtn">Pausar</button>
+        <button class="danger" id="resetBtn">Reiniciar todo</button>
+      </div>
+      <div class="capital-row">
+        <span class="capital-label">Capital inicial para todos (€):</span>
+        <input id="bulkCapInput" type="number" min="10" step="50" value="1000" style="width: 98px;" />
+        <button class="primary" id="applyBulkCapBtn">Aplicar capital</button>
+      </div>
+      <div class="mode-row" role="group" aria-label="Modo operativo de los bots">
+        <span class="capital-label">Modo de inversión:</span>
+        <button class="mode-pill" id="modeBtn-conservador" onclick="setRiskMode('conservador')">Conservador</button>
+        <button class="mode-pill" id="modeBtn-medio" onclick="setRiskMode('medio')">Medio</button>
+        <button class="mode-pill" id="modeBtn-agresivo" onclick="setRiskMode('agresivo')">Agresivo</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="marquee" aria-label="Cotizaciones en vivo">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+
+  <main>
+    <section class="summary-grid">
+      <div class="card">
+        <div class="label">Patrimonio Total</div>
+        <div class="value" id="sumEquity">€10.000,00</div>
+        <div class="sub" id="sumPnl">P&amp;L total: €0,00</div>
+      </div>
+      <div class="card">
+        <div class="label">Especialización por Parejas</div>
+        <div class="value" id="sumGroupsCount">5 Parejas · 10 Bots</div>
+        <div class="sub" id="sumCash">Efectivo libre: €10.000,00</div>
+      </div>
+      <div class="card">
+        <div class="label">Operaciones Cerradas</div>
+        <div class="value" id="sumTrades">0</div>
+        <div class="sub" id="sumWinRate">Acierto: 0,0%</div>
+      </div>
+      <div class="card">
+        <div class="label">Tu Fecha de Inicio</div>
+        <div class="value" id="sumStartDate">---</div>
+        <div class="sub" id="sumDaysElapsed">Día 1 · Se conserva hasta reiniciar</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <div class="section-title">Grupos de Trabajo Especializados (Parejas de 2 Bots)</div>
+          <div class="section-sub">Cada pareja se enfoca en un estilo operativo distinto con su propio criterio de entrada, caída y venta</div>
+        </div>
+        <span class="clock">5 especialidades</span>
+      </div>
+      <div class="groups-grid">
+        <div class="group-card">
+          <div class="group-title">Pareja 1 · Especialistas en Cripto</div>
+          <div class="group-members">Ale (BTC-EUR) · Javi (ETH-EUR)</div>
+          <div class="group-desc">Lectura de impulsos y retrocesos en criptomonedas líquidas con objetivos medidos.</div>
+        </div>
+        <div class="group-card">
+          <div class="group-title">Pareja 2 · Acciones de Valores</div>
+          <div class="group-members">Poveda (AAPL) · Dani (MSFT)</div>
+          <div class="group-desc">Enfoque en compañías tecnológicas consolidadas, respetando soportes y resistencias.</div>
+        </div>
+        <div class="group-card">
+          <div class="group-title">Pareja 3 · Day Trading Intradía</div>
+          <div class="group-members">Lucano (SOL-EUR) · Velázquez (NVDA)</div>
+          <div class="group-desc">Reacción rápida a movimientos intradía con toma de beneficios y cortes ágiles.</div>
+        </div>
+        <div class="group-card">
+          <div class="group-title">Pareja 4 · Corto Plazo (Swing)</div>
+          <div class="group-members">Armando (XRP-EUR) · Víctor (TSLA)</div>
+          <div class="group-desc">Busca desplazamientos de varios tramos y compra en caídas controladas.</div>
+        </div>
+        <div class="group-card">
+          <div class="group-title">Pareja 5 · Largo Plazo / Posición</div>
+          <div class="group-members">Mencey (ADA-EUR) · Sergio (SAN)</div>
+          <div class="group-desc">Mayor margen de tolerancia a oscilaciones para acompañar tendencias más amplias.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="riskModesCard">
+      <div class="section-head">
+        <div>
+          <div class="section-title">Modos Operativos de Inversión (Conservador · Medio · Agresivo)</div>
+          <div class="section-sub" id="activeModeSummary">Modo activo: Medio · Equilibrio entre señal, tamaño de entrada y margen de salida</div>
+        </div>
+        <span class="clock" id="modeBadgeLabel">Modo: Medio</span>
+      </div>
+      <div class="groups-grid">
+        <div class="group-card">
+          <div class="group-title">Conservador</div>
+          <div class="group-members">Señal exigente · Entrada prudente · Stop ajustado</div>
+          <div class="group-desc">Exige movimientos más claros para entrar, usa menor porcentaje de caja por operación y cierra antes ante caídas.</div>
+        </div>
+        <div class="group-card">
+          <div class="group-title">Medio</div>
+          <div class="group-members">Señal equilibrada · Tamaño estándar · Margen balanceado</div>
+          <div class="group-desc">Mantiene el criterio base de cada bot: equilibrio entre frecuencia de operaciones, objetivo de ganancia y protección.</div>
+        </div>
+        <div class="group-card">
+          <div class="group-title">Agresivo</div>
+          <div class="group-members">Entrada ágil · Mayor tamaño · Objetivos y stops más amplios</div>
+          <div class="group-desc">Reacciona con umbrales más sensibles, asigna mayor fracción del efectivo disponible y da más recorrido a objetivos y caídas.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <div class="section-title">Clasificación de los 10 Mejores Bots</div>
+          <div class="section-sub">Ordenados en tiempo real por rentabilidad neta acumulada (€ y %)</div>
+        </div>
+        <span class="clock" id="leaderBadge">Líder actual: ---</span>
+      </div>
+      <div class="rank-grid" id="rankingGrid"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <div class="section-title">Equipo Your office IA · Estado y Justificación en Vivo</div>
+          <div class="section-sub">Cada bot explica por qué abrió posición, qué ocurrió si el precio bajó tras comprar y por qué vendió o cerró</div>
+        </div>
+        <span class="clock" id="feedStatus">Cripto en vivo: conectando...</span>
+      </div>
+      <div class="bots-grid" id="botsGrid"></div>
+    </section>
+
+    <section class="card" id="botStatsSection">
+      <div class="section-head">
+        <div>
+          <div class="section-title">Estadísticas y Tesis Operativa de Cada Bot</div>
+          <div class="section-sub" id="botStatsSubtitle">Seguimiento diario desde tu inicio</div>
+        </div>
+        <div class="stats-toolbar">
+          <label for="botStatsSelect" class="capital-label">Seleccionar bot:</label>
+          <select id="botStatsSelect"></select>
+        </div>
+      </div>
+
+      <div class="bot-pills" id="botStatsPills"></div>
+      <div class="stats-kpis" id="botStatsKpis"></div>
+      <div class="thesis-box" id="botThesisBox"></div>
+
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Día</th>
+              <th>Capital Cierre</th>
+              <th>Resultado del Día</th>
+              <th>Acumulado Desde Inicio</th>
+              <th>Ops</th>
+            </tr>
+          </thead>
+          <tbody id="botDailyBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="friendsGuideCard">
+      <div class="section-head">
+        <div>
+          <div class="section-title">Uso Sencillo y Cómo Compartirlo con Amigos</div>
+          <div class="section-sub">Archivo HTML único listo para abrir en cualquier navegador sin instalar nada</div>
+        </div>
+        <span class="clock">Sin servidor</span>
+      </div>
+      <div class="groups-grid">
+        <div class="group-card">
+          <div class="group-title">1. Pásales el archivo</div>
+          <div class="group-desc">Envía este archivo <strong>.html</strong> por chat, correo o nube (en ZIP si tu app de mensajería lo requiere).</div>
+        </div>
+        <div class="group-card">
+          <div class="group-title">2. Que lo abran cuando quieran</div>
+          <div class="group-desc">Solo tienen que hacer doble clic o abrirlo en Chrome, Edge, Safari o el navegador del móvil.</div>
+        </div>
+        <div class="group-card">
+          <div class="group-title">3. Su propio progreso y clave</div>
+          <div class="group-desc">Cada amigo guarda su inicio, modo de inversión y progreso en su navegador. Si quiere acciones en vivo, pega su clave Finnhub y pulsa <strong>Guardar clave</strong> o <strong>Enter</strong>.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="card" id="saveProgressCard">
+        <div class="section-head">
+          <div class="section-title">Guardar Progreso y Copia de Seguridad</div>
+          <span class="clock" id="todayLabel">---</span>
+        </div>
+        <p class="section-sub">
+          Tu progreso se guarda automáticamente en este navegador y también puedes forzar el guardado o descargar una copia JSON.
+        </p>
+        <div class="save-controls">
+          <button class="success" id="manualSaveBtn">Guardar progreso ahora</button>
+          <button class="primary" id="exportJsonBtn">Descargar copia (.json)</button>
+          <button id="importJsonBtn">Restaurar copia (.json)</button>
+          <input id="importJsonInput" type="file" accept=".json,application/json" style="display:none;" />
+        </div>
+        <div class="save-status-box" id="saveStatusDetail">
+          Estado: listo para guardar progreso desde el primer día.
+        </div>
+
+        <div style="overflow-x:auto; margin-top: 0.85rem;">
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Patrimonio</th>
+                <th>P&amp;L Día</th>
+                <th>Ops</th>
+              </tr>
+            </thead>
+            <tbody id="dailyBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <div class="section-title">Bitácora de Decisiones (Aperturas, Caídas y Ventas)</div>
+          <span class="clock">Hora real</span>
+        </div>
+        <div class="log-list" id="logList"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'your_office_ia_v4';
+    const fmtEUR = (n) => new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(n);
+
+    const ASSETS = [
+      { sym: 'BTC-EUR', name: 'Bitcoin', kind: 'crypto', price: null, prev: null, open: null },
+      { sym: 'ETH-EUR', name: 'Ethereum', kind: 'crypto', price: null, prev: null, open: null },
+      { sym: 'SOL-EUR', name: 'Solana', kind: 'crypto', price: null, prev: null, open: null },
+      { sym: 'XRP-EUR', name: 'XRP', kind: 'crypto', price: null, prev: null, open: null },
+      { sym: 'ADA-EUR', name: 'Cardano', kind: 'crypto', price: null, prev: null, open: null },
+      { sym: 'AAPL', name: 'Apple', kind: 'stock', price: null, prev: null, open: null },
+      { sym: 'MSFT', name: 'Microsoft', kind: 'stock', price: null, prev: null, open: null },
+      { sym: 'NVDA', name: 'NVIDIA', kind: 'stock', price: null, prev: null, open: null },
+      { sym: 'TSLA', name: 'Tesla', kind: 'stock', price: null, prev: null, open: null },
+      { sym: 'SAN', name: 'Banco Santander', kind: 'stock', price: null, prev: null, open: null },
+      { sym: 'GOOGL', name: 'Alphabet', kind: 'stock', price: null, prev: null, open: null },
+      { sym: 'AMZN', name: 'Amazon', kind: 'stock', price: null, prev: null, open: null },
+      { sym: 'META', name: 'Meta', kind: 'stock', price: null, prev: null, open: null },
+      { sym: 'JPM', name: 'JPMorgan', kind: 'stock', price: null, prev: null, open: null },
+      { sym: 'IBE.MC', name: 'Iberdrola', kind: 'stock', price: null, prev: null, open: null },
+      { sym: 'ITX.MC', name: 'Inditex', kind: 'stock', price: null, prev: null, open: null }
+    ];
+
+    const BOT_TEMPLATES = [
+      {
+        id: 1, name: 'Ale', group: 'Cripto', badgeType: 'CRYPTO', asset: 'BTC-EUR',
+        minDelta: 0.00015, tp: 0.0025, sl: -0.0018, stake: 0.15, initCap: 1000,
+        thesis: 'Especialista en Bitcoin: entra cuando hay impulso real y vende al alcanzar +0,25% o protege si cae -0,18%.'
+      },
+      {
+        id: 2, name: 'Poveda', group: 'Acciones', badgeType: 'ACCIÓN', asset: 'AAPL',
+        minDelta: 0.00015, tp: 0.0024, sl: -0.0016, stake: 0.15, initCap: 1000,
+        thesis: 'Especialista en acciones (Apple): busca continuidad en valores sólidos, vende en +0,24% y corta en -0,16%.'
+      },
+      {
+        id: 3, name: 'Javi', group: 'Cripto', badgeType: 'CRYPTO', asset: 'ETH-EUR',
+        minDelta: 0.00020, tp: 0.0028, sl: -0.0018, stake: 0.14, initCap: 1000,
+        thesis: 'Especialista en Ethereum: opera tramos de ETH con objetivo en +0,28% y límite de caída en -0,18%.'
+      },
+      {
+        id: 4, name: 'Dani', group: 'Acciones', badgeType: 'ACCIÓN', asset: 'MSFT',
+        minDelta: 0.00015, tp: 0.0022, sl: -0.0015, stake: 0.14, initCap: 1000,
+        thesis: 'Especialista en acciones (Microsoft): prioriza movimientos limpios con venta en +0,22% y tope en -0,15%.'
+      },
+      {
+        id: 5, name: 'Lucano', group: 'Day Trading', badgeType: 'DAY', asset: 'SOL-EUR',
+        minDelta: 0.00022, tp: 0.0032, sl: -0.0020, stake: 0.14, initCap: 1000,
+        thesis: 'Day trader en Solana: aprovecha volatilidad intradía con objetivo de +0,32% y cierre defensivo en -0,20%.'
+      },
+      {
+        id: 6, name: 'Velázquez', group: 'Day Trading', badgeType: 'DAY', asset: 'NVDA',
+        minDelta: 0.00020, tp: 0.0030, sl: -0.0020, stake: 0.14, initCap: 1000,
+        thesis: 'Day trader en NVIDIA: captura aceleraciones rápidas en sesión con venta en +0,30% o corte en -0,20%.'
+      },
+      {
+        id: 7, name: 'Armando', group: 'Corto Plazo', badgeType: 'CORTO', asset: 'XRP-EUR',
+        minDelta: 0.00025, tp: 0.0030, sl: -0.0020, stake: 0.12, initCap: 1000,
+        thesis: 'Corto plazo en XRP: entra tras variaciones marcadas, vende en +0,30% y controla retrocesos hasta -0,20%.'
+      },
+      {
+        id: 8, name: 'Víctor', group: 'Corto Plazo', badgeType: 'CORTO', asset: 'TSLA',
+        minDelta: 0.00025, tp: 0.0032, sl: -0.0022, stake: 0.14, initCap: 1000,
+        thesis: 'Corto plazo en Tesla: busca recorridos de corto tramo con objetivo +0,32% y margen de caída de -0,22%.'
+      },
+      {
+        id: 9, name: 'Mencey', group: 'Largo Plazo', badgeType: 'LARGO', asset: 'ADA-EUR',
+        minDelta: 0.00025, tp: 0.0045, sl: -0.0028, stake: 0.12, initCap: 1000,
+        thesis: 'Perfil largo plazo en Cardano: deja madurar movimientos amplios hasta +0,45% con mayor margen ante caídas (-0,28%).'
+      },
+      {
+        id: 10, name: 'Sergio', group: 'Largo Plazo', badgeType: 'LARGO', asset: 'SAN',
+        minDelta: 0.00015, tp: 0.0038, sl: -0.0024, stake: 0.14, initCap: 1000,
+        thesis: 'Perfil largo plazo en Banco Santander: busca tramos más amplios (+0,38%) soportando oscilaciones de hasta -0,24%.'
+      }
+    ];
+
+    const RISK_MODES = {
+      conservador: {
+        key: 'conservador',
+        label: 'Conservador',
+        deltaMult: 1.35,
+        stakeMult: 0.72,
+        tpMult: 0.85,
+        slMult: 0.75,
+        desc: 'Exige señales más firmes, invierte un porcentaje más prudente de caja y recorta caídas antes.'
+      },
+      medio: {
+        key: 'medio',
+        label: 'Medio',
+        deltaMult: 1.0,
+        stakeMult: 1.0,
+        tpMult: 1.0,
+        slMult: 1.0,
+        desc: 'Equilibrio entre señal, tamaño de entrada, objetivo de ganancia y límite de caída.'
+      },
+      agresivo: {
+        key: 'agresivo',
+        label: 'Agresivo',
+        deltaMult: 0.72,
+        stakeMult: 1.35,
+        tpMult: 1.30,
+        slMult: 1.35,
+        desc: 'Entra con movimientos más pequeños, destina más capital por operación y amplía objetivos y stops.'
+      }
+    };
+
+    let riskMode = 'medio';
+    let paused = false;
+
+    function getModeConfig() {
+      return RISK_MODES[riskMode] || RISK_MODES.medio;
+    }
+
+    function effectiveBotParams(b) {
+      const m = getModeConfig();
+      const stake = Math.min(0.45, Math.max(0.05, b.stake * m.stakeMult));
+      return {
+        minDelta: b.minDelta * m.deltaMult,
+        stake,
+        tp: b.tp * m.tpMult,
+        sl: b.sl * m.slMult
+      };
+    }
+
+    function renderModeUI() {
+      const cfg = getModeConfig();
+      ['conservador', 'medio', 'agresivo'].forEach((k) => {
+        const btn = document.getElementById(`modeBtn-${k}`);
+        if (!btn) return;
+        btn.classList.toggle('active-' + k, k === cfg.key);
+      });
+      const badge = document.getElementById('modeBadgeLabel');
+      if (badge) badge.textContent = `Modo: ${cfg.label}`;
+      const sum = document.getElementById('activeModeSummary');
+      if (sum) sum.textContent = `Modo activo: ${cfg.label} · ${cfg.desc}`;
+    }
+
+    window.setRiskMode = function(nextMode) {
+      if (!RISK_MODES[nextMode]) return;
+      riskMode = nextMode;
+      const cfg = getModeConfig();
+      renderModeUI();
+      renderBots();
+      renderBotStats();
+      saveState(false);
+      pushLog(`Modo de inversión cambiado a <strong>${cfg.label}</strong>: ${cfg.desc}`);
+    };
+    let finnhubKey = '';
+    let userStartDate = '';
+    let lastSavedAt = '';
+    let selectedBotId = 1;
+    let logs = [];
+    let dailyHistory = {};
+    let bots = [];
+    let ws = null;
+
+    function realNowStr() {
+      const now = new Date();
+      try {
+        return now.toLocaleTimeString('es-ES', {
+          timeZone: 'Europe/Madrid',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
+        });
+      } catch (_) {
+        return now.toTimeString().slice(0, 8);
+      }
+    }
+
+    function syncClockNow() {
+      const clockEl = document.getElementById('realClock');
+      if (clockEl) {
+        clockEl.textContent = realNowStr();
+      }
+    }
+
+    function todayDateKey() {
+      return new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Madrid' });
+    }
+
+    function formatDateEs(isoOrKey) {
+      if (!isoOrKey) return '---';
+      const d = isoOrKey.length === 10 ? new Date(`${isoOrKey}T12:00:00`) : new Date(isoOrKey);
+      if (Number.isNaN(d.getTime())) return isoOrKey;
+      return d.toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    function daysSinceStart() {
+      if (!userStartDate) return 1;
+      const start = new Date(`${userStartDate}T00:00:00`);
+      const now = new Date(`${todayDateKey()}T00:00:00`);
+      const diff = Math.floor((now - start) / (1000 * 60 * 60 * 24));
+      return Math.max(1, diff + 1);
+    }
+
+    function freshBots() {
+      const dKey = todayDateKey();
+      return BOT_TEMPLATES.map(t => ({
+        ...t,
+        cash: t.initCap,
+        pos: null,
+        wins: 0,
+        losses: 0,
+        lastReason: 'Sin operación abierta todavía · Esperando señal de su estrategia.',
+        dailyStats: {
+          [dKey]: { startEq: t.initCap, endEq: t.initCap, trades: 0 }
+        }
+      }));
+    }
+
+    function botEquity(b) {
+      if (!b.pos) return b.cash;
+      const a = ASSETS.find(x => x.sym === b.asset);
+      if (!a || !a.price || b.pos.entry <= 0) return b.cash + b.pos.stakeEur;
+      const pct = (a.price - b.pos.entry) / b.pos.entry;
+      const signed = pct * (b.pos.side === 'LONG' ? 1 : -1);
+      return b.cash + b.pos.stakeEur + (b.pos.stakeEur * signed);
+    }
+
+    function totalEquity() {
+      return bots.reduce((s, b) => s + botEquity(b), 0);
+    }
+
+    function totalInitialCapital() {
+      return bots.reduce((s, b) => s + (Number.isFinite(b.initCap) ? b.initCap : 1000), 0);
+    }
+
+    function syncBotDailyRecords() {
+      const dKey = todayDateKey();
+      bots.forEach(b => {
+        if (!b.dailyStats || typeof b.dailyStats !== 'object') {
+          b.dailyStats = {};
+        }
+        const eq = botEquity(b);
+        if (!b.dailyStats[dKey]) {
+          const prevKeys = Object.keys(b.dailyStats).sort();
+          const baseline = prevKeys.length ? b.dailyStats[prevKeys[prevKeys.length - 1]].endEq : b.initCap;
+          b.dailyStats[dKey] = { startEq: baseline, endEq: eq, trades: 0 };
+        } else {
+          b.dailyStats[dKey].endEq = eq;
+        }
+      });
+    }
+
+    function ensureTodayRecord() {
+      syncBotDailyRecords();
+      const key = todayDateKey();
+      const eq = totalEquity();
+      if (!dailyHistory[key]) {
+        const prevKeys = Object.keys(dailyHistory).sort();
+        const baseline = prevKeys.length ? dailyHistory[prevKeys[prevKeys.length - 1]].endEquity : eq;
+        dailyHistory[key] = { startEquity: baseline, endEquity: eq, trades: 0 };
+      } else {
+        dailyHistory[key].endEquity = eq;
+      }
+      document.getElementById('todayLabel').textContent = `Hoy: ${key}`;
+    }
+
+    function pushLog(text, type = '') {
+      logs.unshift({ time: realNowStr(), text, type });
+      if (logs.length > 90) logs.pop();
+      renderLogs();
+      saveState(false);
+    }
+
+    function updateSaveStatusUI() {
+      const el = document.getElementById('saveStatusDetail');
+      if (!el) return;
+      const stamp = lastSavedAt ? new Date(lastSavedAt).toLocaleString('es-ES') : 'ahora mismo';
+      el.innerHTML = `Progreso guardado en este navegador desde el <strong>${formatDateEs(userStartDate)}</strong> · Último guardado: <strong>${stamp}</strong>.`;
+    }
+
+    function saveState(notifyUser = false) {
+      ensureTodayRecord();
+      lastSavedAt = new Date().toISOString();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          userStartDate,
+          riskMode,
+          lastSavedAt,
+          selectedBotId,
+          bots,
+          logs,
+          dailyHistory,
+          finnhubKey
+        }));
+      } catch (_) {}
+      updateSaveStatusUI();
+      if (notifyUser) {
+        pushLog(`Progreso guardado manualmente a las <strong>${realNowStr()}</strong>.`);
+      }
+    }
+
+    function loadState() {
+      const todayKey = todayDateKey();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          userStartDate = todayKey;
+          bots = freshBots();
+          ensureTodayRecord();
+          saveState(false);
+          return;
+        }
+        const parsed = JSON.parse(raw);
+        userStartDate = parsed.userStartDate || todayKey;
+        riskMode = RISK_MODES[parsed.riskMode] ? parsed.riskMode : 'medio';
+        lastSavedAt = parsed.lastSavedAt || '';
+        selectedBotId = parsed.selectedBotId || 1;
+        if (Array.isArray(parsed.bots) && parsed.bots.length === BOT_TEMPLATES.length) {
+          bots = parsed.bots.map((b, idx) => ({
+            ...BOT_TEMPLATES[idx],
+            ...b,
+            name: BOT_TEMPLATES[idx].name,
+            group: BOT_TEMPLATES[idx].group,
+            badgeType: BOT_TEMPLATES[idx].badgeType,
+            asset: BOT_TEMPLATES[idx].asset,
+            thesis: BOT_TEMPLATES[idx].thesis,
+            initCap: Number.isFinite(b.initCap) && b.initCap >= 10 ? b.initCap : 1000,
+            dailyStats: b.dailyStats && typeof b.dailyStats === 'object' ? b.dailyStats : {}
+          }));
+        } else {
+          bots = freshBots();
+        }
+        logs = Array.isArray(parsed.logs) ? parsed.logs : [];
+        dailyHistory = parsed.dailyHistory && typeof parsed.dailyHistory === 'object' ? parsed.dailyHistory : {};
+        let backupKey = '';
+        try { backupKey = localStorage.getItem('your_office_ia_finnhub_key') || ''; } catch (_) {}
+        finnhubKey = parsed.finnhubKey || backupKey || '';
+        document.getElementById('finnhubKeyInput').value = finnhubKey;
+        ensureTodayRecord();
+        updateSaveStatusUI();
+      } catch (_) {
+        userStartDate = todayKey;
+        bots = freshBots();
+        ensureTodayRecord();
+        updateSaveStatusUI();
+      }
+    }
+
+    function recalibrateBotAndGlobalBaseline(targetBots) {
+      const dKey = todayDateKey();
+      targetBots.forEach(b => {
+        const eq = botEquity(b);
+        b.dailyStats[dKey] = { startEq: eq, endEq: eq, trades: 0 };
+      });
+      const newTotal = totalEquity();
+      if (dailyHistory[dKey]) {
+        dailyHistory[dKey].startEquity = newTotal;
+        dailyHistory[dKey].endEquity = newTotal;
+      }
+    }
+
+    window.setBotInitialCapital = function(botId) {
+      const inputEl = document.getElementById(`capInput-${botId}`);
+      if (!inputEl) return;
+      const nextCap = parseFloat(inputEl.value);
+      if (!Number.isFinite(nextCap) || nextCap < 10) return;
+
+      const bot = bots.find(b => b.id === botId);
+      if (!bot) return;
+
+      bot.initCap = nextCap;
+      bot.cash = nextCap;
+      bot.pos = null;
+      bot.wins = 0;
+      bot.losses = 0;
+      bot.lastReason = `Capital inicial fijado en ${fmtEUR(nextCap)} · Listo para operar.`;
+
+      recalibrateBotAndGlobalBaseline([bot]);
+      pushLog(`<strong>${bot.name}</strong> (${bot.group}) inició con capital personalizado de <strong>${fmtEUR(nextCap)}</strong>.`);
+      renderAll();
+      saveState(false);
+    };
+
+    window.inspectBotStats = function(botId) {
+      selectedBotId = botId;
+      renderBotStats();
+      saveState(false);
+      document.getElementById('botStatsSection').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    };
+
+    document.getElementById('applyBulkCapBtn').onclick = () => {
+      const val = parseFloat(document.getElementById('bulkCapInput').value);
+      if (!Number.isFinite(val) || val < 10) return;
+
+      bots.forEach(b => {
+        b.initCap = val;
+        b.cash = val;
+        b.pos = null;
+        b.wins = 0;
+        b.losses = 0;
+        b.lastReason = `Capital inicial fijado en ${fmtEUR(val)} · Listo para operar.`;
+      });
+
+      recalibrateBotAndGlobalBaseline(bots);
+      pushLog(`Capital inicial de <strong>${fmtEUR(val)}</strong> aplicado a las 5 parejas (10 bots).`);
+      renderAll();
+      saveState(false);
+    };
+
+    function renderStartBanner() {
+      const days = daysSinceStart();
+      const formatted = formatDateEs(userStartDate);
+      document.getElementById('startedSinceBadge').textContent = `Comenzaste el ${formatted} · Día ${days}`;
+      document.getElementById('sumStartDate').textContent = formatted;
+      document.getElementById('sumDaysElapsed').textContent = `Día ${days} desde tu inicio · Activo hasta reiniciar`;
+    }
+
+    function renderMarquee() {
+      const itemsHtml = ASSETS.map(a => {
+        if (!a.price) {
+          const badge = a.kind === 'crypto' ? 'CRYPTO' : 'ACCIÓN';
+          const cls = a.kind === 'crypto' ? 'crypto' : 'stock';
+          const note = a.kind === 'crypto' ? 'conectando...' : (finnhubKey ? 'cargando...' : 'requiere clave');
+          return `<span class="ticker-pill"><span class="tag ${cls}">${badge}</span><strong>${a.sym}</strong> <span class="sub">${note}</span></span>`;
+        }
+        const chg = a.open ? ((a.price - a.open) / a.open) * 100 : 0;
+        const cls = chg >= 0 ? 'up' : 'down';
+        const sign = chg >= 0 ? '+' : '';
+        const badge = a.kind === 'crypto' ? 'CRYPTO' : 'ACCIÓN';
+        const tagCls = a.kind === 'crypto' ? 'crypto' : 'stock';
+        const formatted = a.kind === 'crypto' ? fmtEUR(a.price) : a.price.toFixed(2);
+        return `<span class="ticker-pill"><span class="tag ${tagCls}">${badge}</span><strong>${a.sym}</strong> <span>${formatted}</span> <span class="${cls}">${sign}${chg.toFixed(2)}%</span></span>`;
+      }).join('');
+
+      document.getElementById('marqueeTrack').innerHTML = itemsHtml + itemsHtml;
+    }
+
+    function renderSummary() {
+      const eq = totalEquity();
+      const initTotal = totalInitialCapital();
+      const pnl = eq - initTotal;
+      const cash = bots.reduce((s, b) => s + b.cash, 0);
+      const openCount = bots.filter(b => b.pos).length;
+      const wins = bots.reduce((s, b) => s + b.wins, 0);
+      const losses = bots.reduce((s, b) => s + b.losses, 0);
+      const totalTrades = wins + losses;
+      const wr = totalTrades ? (wins / totalTrades) * 100 : 0;
+
+      document.getElementById('sumEquity').textContent = fmtEUR(eq);
+      document.getElementById('sumPnl').innerHTML = `P&amp;L total (base ${fmtEUR(initTotal)}): <span class="${pnl >= 0 ? 'up' : 'down'}">${pnl >= 0 ? '+' : ''}${fmtEUR(pnl)}</span>`;
+      document.getElementById('sumGroupsCount').textContent = '5 Parejas · 10 Bots';
+      document.getElementById('sumCash').textContent = `Efectivo libre: ${fmtEUR(cash)} · ${openCount} abiertas`;
+      document.getElementById('sumTrades').textContent = totalTrades;
+      document.getElementById('sumWinRate').textContent = `Acierto: ${wr.toFixed(1)}% (${wins}G / ${losses}P)`;
+    }
+
+    function renderRanking() {
+      const ranked = bots
+        .map(b => {
+          const eq = botEquity(b);
+          const net = eq - b.initCap;
+          const pct = b.initCap > 0 ? (net / b.initCap) * 100 : 0;
+          return { ...b, eq, net, pct };
+        })
+        .sort((a, b) => b.net - a.net || b.pct - a.pct);
+
+      const leader = ranked[0];
+      document.getElementById('leaderBadge').textContent = leader
+        ? `Nº 1: ${leader.name} (${leader.net >= 0 ? '+' : ''}${fmtEUR(leader.net)})`
+        : 'Líder actual: ---';
+
+      document.getElementById('rankingGrid').innerHTML = ranked.map((r, i) => {
+        const topCls = i === 0 ? 'top-1' : i === 1 ? 'top-2' : i === 2 ? 'top-3' : '';
+        const pnlCls = r.net >= 0 ? 'up' : 'down';
+        const sign = r.net >= 0 ? '+' : '';
+        return `
+          <div class="rank-item ${topCls}">
+            <div style="display:flex;align-items:center;gap:0.45rem;">
+              <span class="rank-pos">#${i + 1}</span>
+              <div>
+                <div class="rank-name">${r.name}</div>
+                <div class="rank-asset">${r.group} · ${r.asset} · ${r.wins}G/${r.losses}P</div>
+              </div>
+            </div>
+            <div class="rank-right">
+              <div class="rank-pnl ${pnlCls}">${sign}${fmtEUR(r.net)}</div>
+              <div class="rank-pct">${sign}${r.pct.toFixed(2)}%</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderBots() {
+      const grid = document.getElementById('botsGrid');
+      const draftValues = {};
+      bots.forEach(b => {
+        const el = document.getElementById(`capInput-${b.id}`);
+        if (el && document.activeElement === el) draftValues[b.id] = el.value;
+      });
+
+      grid.innerHTML = bots.map(b => {
+        const eq = botEquity(b);
+        const net = eq - b.initCap;
+        const inputVal = draftValues[b.id] !== undefined ? draftValues[b.id] : b.initCap;
+        const tagCls = b.badgeType === 'CRYPTO' ? 'crypto' : (b.badgeType === 'ACCIÓN' ? 'stock' : 'spec');
+
+        let posText = 'Sin posición abierta';
+        if (b.pos) {
+          const a = ASSETS.find(x => x.sym === b.asset);
+          const curPct = (a && a.price && b.pos.entry > 0)
+            ? (((a.price - b.pos.entry) / b.pos.entry) * (b.pos.side === 'LONG' ? 1 : -1) * 100)
+            : 0;
+          const pCls = curPct >= 0 ? 'up' : 'down';
+          posText = `${b.pos.side} @ ${fmtEUR(b.pos.entry)} (${fmtEUR(b.pos.stakeEur)}) · <span class="${pCls}">${curPct >= 0 ? '+' : ''}${curPct.toFixed(2)}%</span>`;
+        }
+
+        return `
+          <div class="bot-box">
+            <div>
+              <div class="bot-head">
+                <span class="bot-name">${b.name}</span>
+                <div class="bot-badges">
+                  <span class="tag ${tagCls}">${b.group}</span>
+                  <span class="bot-meta">${b.asset}</span>
+                </div>
+              </div>
+              <div class="bot-eq">${fmtEUR(eq)}</div>
+              <div class="bot-detail">${posText}</div>
+              <div class="bot-reason">${b.lastReason}</div>
+              <div class="bot-detail" style="margin-top:0.35rem;">
+                Base: ${fmtEUR(b.initCap)} · <span class="${net >= 0 ? 'up' : 'down'}">Neto: ${net >= 0 ? '+' : ''}${fmtEUR(net)}</span> · ${b.wins}G/${b.losses}P
+              </div>
+            </div>
+            <div class="bot-actions">
+              <div class="cap-group">
+                <label for="capInput-${b.id}">€:</label>
+                <input id="capInput-${b.id}" type="number" min="10" step="50" value="${inputVal}" />
+                <button onclick="setBotInitialCapital(${b.id})">Fijar</button>
+              </div>
+              <button onclick="inspectBotStats(${b.id})">Stats</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderBotStats() {
+      const selectEl = document.getElementById('botStatsSelect');
+      selectEl.innerHTML = bots.map(b => (
+        `<option value="${b.id}" ${b.id === selectedBotId ? 'selected' : ''}>${b.name} (${b.group} · ${b.asset})</option>`
+      )).join('');
+
+      document.getElementById('botStatsPills').innerHTML = bots.map(b => (
+        `<button class="bot-pill ${b.id === selectedBotId ? 'active' : ''}" onclick="inspectBotStats(${b.id})">${b.name} · ${b.group}</button>`
+      )).join('');
+
+      const bot = bots.find(b => b.id === selectedBotId) || bots[0];
+      if (!bot) return;
+
+      const eq = botEquity(bot);
+      const net = eq - bot.initCap;
+      const totalTrades = bot.wins + bot.losses;
+      const winRate = totalTrades ? ((bot.wins / totalTrades) * 100).toFixed(1) : '0,0';
+
+      document.getElementById('botStatsSubtitle').textContent =
+        `${bot.name} · Especialidad: ${bot.group} (${bot.asset}) · Desde ${formatDateEs(userStartDate)} · Base: ${fmtEUR(bot.initCap)}`;
+
+      document.getElementById('botStatsKpis').innerHTML = `
+        <div class="mini-kpi">
+          <div class="k-lbl">Capital Actual</div>
+          <div class="k-val">${fmtEUR(eq)}</div>
+        </div>
+        <div class="mini-kpi">
+          <div class="k-lbl">Resultado Desde Inicio</div>
+          <div class="k-val ${net >= 0 ? 'up' : 'down'}">${net >= 0 ? '+' : ''}${fmtEUR(net)}</div>
+        </div>
+        <div class="mini-kpi">
+          <div class="k-lbl">Operaciones Cerradas</div>
+          <div class="k-val">${totalTrades}</div>
+        </div>
+        <div class="mini-kpi">
+          <div class="k-lbl">% Acierto</div>
+          <div class="k-val">${winRate}% (${bot.wins}G / ${bot.losses}P)</div>
+        </div>
+      `;
+
+      const eff = effectiveBotParams(bot);
+      const mCfg = getModeConfig();
+      document.getElementById('botThesisBox').innerHTML =
+        `<strong>Criterio de ${bot.name} (${bot.group} · Modo ${mCfg.label}):</strong> ${bot.thesis} <span class="bot-meta">· Parámetros activos: entrada ${(eff.minDelta * 100).toFixed(2)}%, tamaño ${(eff.stake * 100).toFixed(0)}%, objetivo +${(eff.tp * 100).toFixed(2)}%, corte ${(eff.sl * 100).toFixed(2)}% · Último motivo: ${bot.lastReason}</span>`;
+
+      const dates = Object.keys(bot.dailyStats || {}).sort().reverse();
+      document.getElementById('botDailyBody').innerHTML = dates.map(d => {
+        const row = bot.dailyStats[d];
+        const dayDiff = row.endEq - row.startEq;
+        const cumDiff = row.endEq - bot.initCap;
+        return `
+          <tr>
+            <td><strong>${d}</strong></td>
+            <td>${fmtEUR(row.endEq)}</td>
+            <td class="${dayDiff >= 0 ? 'up' : 'down'}">${dayDiff >= 0 ? '+' : ''}${fmtEUR(dayDiff)}</td>
+            <td class="${cumDiff >= 0 ? 'up' : 'down'}">${cumDiff >= 0 ? '+' : ''}${fmtEUR(cumDiff)}</td>
+            <td>${row.trades}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderDailyHistory() {
+      const dates = Object.keys(dailyHistory).sort().reverse();
+      document.getElementById('dailyBody').innerHTML = dates.map(d => {
+        const row = dailyHistory[d];
+        const dayPnl = row.endEquity - row.startEquity;
+        return `
+          <tr>
+            <td><strong>${d}</strong></td>
+            <td>${fmtEUR(row.endEquity)}</td>
+            <td class="${dayPnl >= 0 ? 'up' : 'down'}">${dayPnl >= 0 ? '+' : ''}${fmtEUR(dayPnl)}</td>
+            <td>${row.trades}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderLogs() {
+      document.getElementById('logList').innerHTML = logs.map(l => `
+        <div class="log-row ${l.type}">
+          <span class="bot-meta">[${l.time}]</span> ${l.text}
+        </div>
+      `).join('');
+    }
+
+    function evaluateBots(asset) {
+      if (paused || !asset.price || asset.price <= 0) return;
+      const delta = (asset.prev && asset.prev > 0) ? (asset.price - asset.prev) / asset.prev : 0;
+      const dKey = todayDateKey();
+
+      const modeCfg = getModeConfig();
+      bots.filter(b => b.asset === asset.sym).forEach(b => {
+        const eff = effectiveBotParams(b);
+        if (!b.pos) {
+          if (Math.abs(delta) >= eff.minDelta && b.cash >= 10) {
+            const side = delta >= 0 ? 'LONG' : 'SHORT';
+            const stakeEur = Math.min(b.cash, Math.max(10, b.cash * eff.stake));
+            const whyOpen = side === 'LONG'
+              ? `[${modeCfg.label}] Abrió compra (${side}) porque el precio subió ${(delta * 100).toFixed(3)}% hasta ${fmtEUR(asset.price)} superando su umbral de ${(eff.minDelta * 100).toFixed(2)}%.`
+              : `[${modeCfg.label}] Abrió venta en corto (${side}) porque el precio cayó ${(delta * 100).toFixed(3)}% hasta ${fmtEUR(asset.price)} superando su umbral de ${(eff.minDelta * 100).toFixed(2)}%.`;
+
+            b.cash -= stakeEur;
+            b.pos = {
+              side,
+              entry: asset.price,
+              stakeEur,
+              dropNotified: false,
+              openReason: whyOpen
+            };
+            b.lastReason = whyOpen;
+            pushLog(`<strong>${b.name}</strong> [${b.group}] en ${asset.sym} (${fmtEUR(stakeEur)}): ${whyOpen}`);
+          }
+        } else {
+          const pct = (asset.price - b.pos.entry) / b.pos.entry;
+          const signed = pct * (b.pos.side === 'LONG' ? 1 : -1);
+
+          // Si compró en LONG y el precio bajó tras la entrada, deja constancia de por qué bajó y cómo va
+          if (b.pos.side === 'LONG' && pct < -0.0005 && !b.pos.dropNotified && signed > eff.sl) {
+            b.pos.dropNotified = true;
+            const dropNote = `[${modeCfg.label}] Tras comprar a ${fmtEUR(b.pos.entry)}, ${asset.sym} bajó ${(pct * 100).toFixed(2)}% a ${fmtEUR(asset.price)} por presión vendedora; mantiene abierta hasta +${(eff.tp * 100).toFixed(2)}% o corte en ${(eff.sl * 100).toFixed(2)}%.`;
+            b.lastReason = dropNote;
+            pushLog(`<strong>${b.name}</strong> [${b.group}] avisa en ${asset.sym}: ${dropNote}`);
+          }
+
+          if (signed >= eff.tp || signed <= eff.sl) {
+            const pnl = b.pos.stakeEur * signed;
+            b.cash += Math.max(0, b.pos.stakeEur + pnl);
+            if (pnl >= 0) b.wins++; else b.losses++;
+            if (b.dailyStats && b.dailyStats[dKey]) b.dailyStats[dKey].trades += 1;
+            if (dailyHistory[dKey]) dailyHistory[dKey].trades += 1;
+
+            const sellReason = signed >= eff.tp
+              ? `[${modeCfg.label}] Vendió/cerró con ganancia de <strong class="${pnl >= 0 ? 'up' : 'down'}">+${fmtEUR(pnl)}</strong> (+${(signed * 100).toFixed(2)}%) al alcanzar su objetivo de toma de beneficios (+${(eff.tp * 100).toFixed(2)}%).`
+              : `[${modeCfg.label}] Vendió/cerró con pérdida de <strong class="${pnl >= 0 ? 'up' : 'down'}">${fmtEUR(pnl)}</strong> (${(signed * 100).toFixed(2)}%) al activar su protección de stop en ${(eff.sl * 100).toFixed(2)}%.`;
+
+            b.pos = null;
+            b.lastReason = sellReason;
+            pushLog(
+              `<strong>${b.name}</strong> [${b.group}] cerró ${asset.sym} a ${fmtEUR(asset.price)} — ${sellReason}`,
+              pnl >= 0 ? 'win' : 'loss'
+            );
+          }
+        }
+      });
+    }
+
+    function applyPrice(sym, price) {
+      if (!Number.isFinite(price) || price <= 0) return;
+      const a = ASSETS.find(x => x.sym === sym);
+      if (!a) return;
+      a.prev = a.price;
+      a.price = price;
+      if (a.open === null) a.open = price;
+      evaluateBots(a);
+      renderMarquee();
+      renderSummary();
+      renderRanking();
+      renderBots();
+      renderBotStats();
+      renderDailyHistory();
+      saveState(false);
+    }
+
+    function connectCryptoWS() {
+      const cryptoSyms = ASSETS.filter(a => a.kind === 'crypto').map(a => a.sym);
+      ws = new WebSocket('wss://ws-feed.exchange.coinbase.com');
+      ws.onopen = () => {
+        document.getElementById('feedStatus').textContent = 'Cripto en vivo: conectado';
+        ws.send(JSON.stringify({
+          type: 'subscribe',
+          product_ids: cryptoSyms,
+          channels: ['ticker']
+        }));
+      };
+      ws.onmessage = (ev) => {
+        const msg = JSON.parse(ev.data);
+        if (msg.type === 'ticker' && msg.product_id && msg.price) {
+          applyPrice(msg.product_id, parseFloat(msg.price));
+        }
+      };
+      ws.onclose = () => {
+        document.getElementById('feedStatus').textContent = 'Cripto en vivo: reconectando...';
+        setTimeout(connectCryptoWS, 3000);
+      };
+    }
+
+    async function pollFinnhubStocks(showFeedback = false) {
+      if (!finnhubKey) return;
+      const stocks = ASSETS.filter(a => a.kind === 'stock');
+      let updatedCount = 0;
+      let authOrRateError = false;
+
+      for (const s of stocks) {
+        try {
+          const res = await fetch(`https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent(s.sym)}&token=${encodeURIComponent(finnhubKey)}`);
+          if (res.status === 401 || res.status === 403) {
+            authOrRateError = true;
+            break;
+          }
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (data && typeof data.c === 'number' && data.c > 0) {
+            applyPrice(s.sym, data.c);
+            updatedCount++;
+          }
+        } catch (_) {}
+      }
+
+      const statusEl = document.getElementById('saveStatusDetail');
+      if (showFeedback && statusEl) {
+        if (authOrRateError) {
+          statusEl.innerHTML = '<span class="down">Revisa la clave Finnhub:</span> fue rechazada (401/403) o no es válida. Las criptomonedas siguen funcionando sin clave.';
+        } else if (updatedCount > 0) {
+          statusEl.innerHTML = `<span class="up">Clave Finnhub activa:</span> actualizadas ${updatedCount} acciones en vivo.`;
+        } else {
+          statusEl.innerHTML = 'Clave Finnhub guardada · Sin cotización nueva en este momento (puede ser fuera de horario de mercado).';
+        }
+      }
+    }
+
+    document.getElementById('botStatsSelect').onchange = (e) => {
+      selectedBotId = parseInt(e.target.value, 10) || 1;
+      renderBotStats();
+      saveState(false);
+    };
+
+    document.getElementById('saveProgressBtn').onclick = () => saveState(true);
+    document.getElementById('manualSaveBtn').onclick = () => saveState(true);
+
+    document.getElementById('exportJsonBtn').onclick = () => {
+      saveState(false);
+      const payload = {
+        app: 'Your office IA',
+        userStartDate,
+        lastSavedAt,
+        selectedBotId,
+        bots,
+        logs,
+        dailyHistory
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `your-office-ia-progreso-${todayDateKey()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    document.getElementById('importJsonBtn').onclick = () => {
+      document.getElementById('importJsonInput').click();
+    };
+
+    document.getElementById('importJsonInput').onchange = (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed.userStartDate) userStartDate = parsed.userStartDate;
+          if (parsed.selectedBotId) selectedBotId = parsed.selectedBotId;
+          if (Array.isArray(parsed.bots) && parsed.bots.length === BOT_TEMPLATES.length) {
+            bots = parsed.bots.map((b, idx) => ({
+              ...BOT_TEMPLATES[idx],
+              ...b,
+              name: BOT_TEMPLATES[idx].name,
+              group: BOT_TEMPLATES[idx].group,
+              badgeType: BOT_TEMPLATES[idx].badgeType,
+              asset: BOT_TEMPLATES[idx].asset,
+              thesis: BOT_TEMPLATES[idx].thesis,
+              dailyStats: b.dailyStats && typeof b.dailyStats === 'object' ? b.dailyStats : {}
+            }));
+          }
+          if (Array.isArray(parsed.logs)) logs = parsed.logs;
+          if (parsed.dailyHistory && typeof parsed.dailyHistory === 'object') dailyHistory = parsed.dailyHistory;
+          ensureTodayRecord();
+          saveState(false);
+          renderAll();
+          pushLog(`Copia de seguridad restaurada desde <strong>${file.name}</strong>.`);
+        } catch (_) {}
+      };
+      reader.readAsText(file);
+    };
+
+    function validateAndSaveKey(showFeedback = true) {
+      const inputEl = document.getElementById('finnhubKeyInput');
+      const rawKey = (inputEl ? inputEl.value : '').trim();
+      finnhubKey = rawKey;
+      try {
+        localStorage.setItem('your_office_ia_finnhub_key', finnhubKey);
+      } catch (_) {}
+      saveState(false);
+      renderMarquee();
+
+      const statusEl = document.getElementById('saveStatusDetail');
+      if (!finnhubKey) {
+        if (showFeedback && statusEl) {
+          statusEl.innerHTML = 'Clave Finnhub borrada · Las criptomonedas siguen en vivo y puedes introducir otra clave cuando quieras.';
+        }
+        return;
+      }
+
+      if (showFeedback && statusEl) {
+        statusEl.innerHTML = 'Clave Finnhub guardada · Consultando acciones en vivo...';
+      }
+      pollFinnhubStocks(true);
+    }
+
+    document.getElementById('saveKeyBtn').onclick = () => validateAndSaveKey(true);
+    document.getElementById('finnhubKeyInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        validateAndSaveKey(true);
+      }
+    });
+
+    document.getElementById('pauseBtn').onclick = (e) => {
+      paused = !paused;
+      e.target.textContent = paused ? 'Reanudar' : 'Pausar';
+    };
+
+    document.getElementById('resetBtn').onclick = () => {
+      localStorage.removeItem(STORAGE_KEY);
+      userStartDate = todayDateKey();
+      lastSavedAt = new Date().toISOString();
+      selectedBotId = 1;
+      bots = freshBots();
+      logs = [];
+      dailyHistory = {};
+      ensureTodayRecord();
+      saveState(false);
+      renderAll();
+    };
+
+    function renderAll() {
+      renderModeUI();
+      renderStartBanner();
+      renderMarquee();
+      renderSummary();
+      renderRanking();
+      renderBots();
+      renderBotStats();
+      renderDailyHistory();
+      renderLogs();
+      updateSaveStatusUI();
+    }
+
+    syncClockNow();
+    loadState();
+    renderAll();
+    syncClockNow();
+    connectCryptoWS();
+    pollFinnhubStocks();
+    setInterval(syncClockNow, 250);
+    setInterval(() => {
+      ensureTodayRecord();
+      renderStartBanner();
+      renderDailyHistory();
+      renderBotStats();
+    }, 1000);
+    setInterval(pollFinnhubStocks, 20000);
+  </script>
+</body>
+</html>
